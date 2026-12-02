@@ -4,7 +4,7 @@ Platform deteksi penyakit tanaman cerdas berbasis AI, pemantauan kesehatan tanam
 
 ---
 
-## 🌿 Fitur Utama
+## Fitur Utama
 
 - **Deteksi Penyakit AI (Vision Inference)**: Identifikasi penyakit tanaman secara instan melalui foto daun menggunakan model CNN terlatih (Roboflow) dengan fallback Vision LLM serta rekomendasi penanganan terkurasi dari Knowledge Base.
 - **Jadwal Penyiraman Cerdas**: Rekomendasi waktu penyiraman otomatis berdasarkan baseline varietas tanaman, kondisi cuaca riil (Open-Meteo), dan riwayat kesehatan tanaman.
@@ -15,7 +15,7 @@ Platform deteksi penyakit tanaman cerdas berbasis AI, pemantauan kesehatan tanam
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 - **Framework**: [Next.js 16 (App Router)](https://nextjs.org/) dengan Turbopack
 - **UI Library**: [React 19](https://react.dev/), [Tailwind CSS v4](https://tailwindcss.com/), Radix UI Primitives, Lucide Icons
@@ -26,7 +26,7 @@ Platform deteksi penyakit tanaman cerdas berbasis AI, pemantauan kesehatan tanam
 
 ---
 
-## 🚀 Memulai Pengembangan
+## Memulai Pengembangan
 
 ### 1. Instalasi Dependencies
 
@@ -63,7 +63,3 @@ npm run start
 ```
 
 ---
-
-## 📖 Dokumentasi API
-
-Seluruh arsitektur, kontrak request/response, dan spesifikasi 32 endpoint backend didokumentasikan secara rinci pada [`API_ROUTES.md`](./API_ROUTES.md).
