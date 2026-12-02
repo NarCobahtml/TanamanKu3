@@ -1,32 +1,45 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
 import { prisma } from '@/lib/prisma';
-import { seedScanDataIfEmpty, formatScanRecord } from '@/lib/scan';
+import { formatScanRecord } from '@/lib/scan';
 
 export async function GET() {
   try {
-    // Seed data scan awal
-    await seedScanDataIfEmpty();
-
-    let userId: string | null = null;
+    let authUser: { id: string; email?: string } | null = null;
     try {
       const supabase = await createClient();
       const {
         data: { user },
       } = await supabase.auth.getUser();
       if (user) {
-        userId = user.id;
+        authUser = user;
       }
     } catch {
       // Unauthenticated / guest mode
     }
 
-    // Ambil riwayat scan pengguna
-    const demoScanIds = ['scan-1', 'scan-2', 'scan-3', 'scan-4', 'scan-5'];
+    if (!authUser) {
+      return NextResponse.json({
+        success: true,
+        data: [],
+      });
+    }
+
+    const dbUser = await prisma.user.findFirst({
+      where: {
+        OR: [
+          { id: authUser.id },
+          ...(authUser.email ? [{ email: authUser.email.toLowerCase() }] : []),
+        ],
+      },
+      select: { id: true },
+    });
+
+    const targetUserId = dbUser?.id || authUser.id;
+
+    // Ambil riwayat scan pengguna dari database
     const records = await prisma.scanRecord.findMany({
-      where: userId
-        ? { OR: [{ userId }, { id: { in: demoScanIds } }] }
-        : { id: { in: demoScanIds } },
+      where: { userId: targetUserId },
       include: {
         disease: true,
         plant: true,

@@ -32,7 +32,10 @@ export async function POST(request: Request) {
 
     let dbUser = await prisma.user.findFirst({
       where: {
-        OR: [{ id: authUser.id }, { email: authUser.email || '' }],
+        OR: [
+          { id: authUser.id },
+          ...(authUser.email ? [{ email: authUser.email.toLowerCase() }] : []),
+        ],
       },
     });
 
@@ -46,7 +49,7 @@ export async function POST(request: Request) {
       dbUser = await prisma.user.create({
         data: {
           id: authUser.id,
-          email: authUser.email || `user-${authUser.id}@tumbuhkita.id`,
+          email: (authUser.email || `user-${authUser.id}@tumbuhkita.id`).toLowerCase(),
           name: metaName,
           passwordHash: '',
           role: 'USER',
@@ -74,7 +77,7 @@ export async function POST(request: Request) {
     });
 
     // 3. Unggah foto base64
-    let imageUrl = '/figma-assets/plant-monstera.webp';
+    let imageUrl = '';
     if (typeof photo === 'string' && photo.startsWith('data:image/')) {
       try {
         const matches = photo.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);

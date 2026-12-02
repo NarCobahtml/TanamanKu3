@@ -37,54 +37,6 @@ export interface ScanItem {
   photo?: string;
 }
 
-const initialScans: ScanItem[] = [
-  {
-    id: 1,
-    plant: "Cabai Rawit",
-    disease: "Busuk Daun (Phytophthora)",
-    date: "01.09.2026",
-    accuracy: 94,
-    status: "terinfeksi",
-    photo: "/figma-assets/plant-chili.webp",
-  },
-  {
-    id: 2,
-    plant: "Tomat Ceri",
-    disease: "Sehat, tidak ada gejala",
-    date: "30.08.2026",
-    accuracy: 98,
-    status: "sehat",
-    photo: "/figma-assets/plant-tomat-chery.webp",
-  },
-  {
-    id: 3,
-    plant: "Monstera Deliciosa",
-    disease: "Sehat, tidak ada gejala",
-    date: "27.08.2026",
-    accuracy: 96,
-    status: "sehat",
-    photo: "/figma-assets/plant-monstera.webp",
-  },
-  {
-    id: 4,
-    plant: "Lidah Mertua",
-    disease: "Bercak Bakteri (Xanthomonas)",
-    date: "25.08.2026",
-    accuracy: 91,
-    status: "terinfeksi",
-    photo: "/figma-assets/plant-lidahmertua.webp",
-  },
-  {
-    id: 5,
-    plant: "Calathea Orbifolia",
-    disease: "Sehat, tidak ada gejala",
-    date: "22.08.2026",
-    accuracy: 97,
-    status: "sehat",
-    photo: "/figma-assets/plant-calathea-figma.webp",
-  },
-];
-
 const filters = [
   { id: "semua", name: "Semua" },
   { id: "sehat", name: "Sehat" },
@@ -100,22 +52,17 @@ export default function RiwayatPage() {
   const tr = useTranslations("riwayat");
   const t = useTranslations("common");
   const [filter, setFilter] = useState("semua");
-  const [scansData, setScansData] = useState<ScanItem[]>(initialScans);
-  const [loading, setLoading] = useState(false);
+  const [scansData, setScansData] = useState<ScanItem[]>([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     let isMounted = true;
     async function loadScans() {
       try {
-        const res = await fetch("/api/scan/history");
+        const res = await fetch("/api/scan/history", { cache: "no-store" });
         if (!res.ok) return;
         const json = await res.json();
-        if (
-          json.success &&
-          Array.isArray(json.data) &&
-          json.data.length > 0 &&
-          isMounted
-        ) {
+        if (json.success && Array.isArray(json.data) && isMounted) {
           setScansData(json.data);
         }
       } catch (err) {
