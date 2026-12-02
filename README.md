@@ -26,31 +26,6 @@ Platform deteksi penyakit tanaman cerdas berbasis AI, pemantauan kesehatan tanam
 
 ---
 
-## Struktur Direktori
-
-```text
-├── prisma/               # Skema database Prisma (schema.prisma)
-├── public/               # Asset statis, font self-hosted, dan logo SVG
-├── src/
-│   ├── app/              # Next.js App Router (pages & API handlers)
-│   │   ├── api/          # API Route handlers (/api/scan, dll.)
-│   │   ├── forum/        # Halaman forum komunitas & posting baru
-│   │   ├── home/         # Dashboard utama pengguna
-│   │   ├── profil/       # Pengaturan akun & preferensi
-│   │   ├── riwayat/      # Riwayat diagnosis scan
-│   │   ├── scan/         # Antarmuka kamera & hasil analisis
-│   │   ├── siram/        # Pengelolaan tanaman & jadwal siram
-│   │   ├── globals.css   # Token desain editorial Gen-5 & base styles
-│   │   └── layout.tsx    # Root layout & konfigurasi viewport
-│   ├── components/       # Komponen UI modular (AppShell, Navbar, Footer, dll.)
-│   ├── lib/              # Utility helpers, data kurasi penyakit (scan-content.ts)
-│   └── messages/         # Kamus terjemahan bilingual (id.json, en.json)
-├── API_ROUTES.md         # Dokumentasi spesifikasi lengkap 32 endpoint API backend
-└── README.md             # Dokumentasi proyek
-```
-
----
-
 ## Memulai Pengembangan
 
 ### 1. Instalasi Dependencies
